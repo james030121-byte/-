@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="학교명 하나로 해외 상경계열 편입 핵심 정보를 확인하는 브릿지온"
+    />
+    <title>브릿지온 | 해외 상경계열 편입 정보</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/true-focus.css" />
+    <script src="assets/data/schools-data.js" defer></script>
+    <script src="assets/js/true-focus.js" defer></script>
+    <script src="assets/vendor/pdfjs/pdf.min.js" defer></script>
+    <script src="assets/js/syllabus-pdf.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" aria-label="사이트 헤더">
+        <a class="brand" href="#" aria-label="브릿지온 처음으로">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>브릿지온</span>
+        </a>
+        <span class="header-label">40개 학교 지원 · 최대 3곳 비교</span>
+      </header>
+
+      <main>
+        <section class="screen search-screen is-active" id="search-screen" aria-labelledby="hero-title">
+          <div class="hero-decoration hero-decoration-left" aria-hidden="true"></div>
+          <div class="hero-decoration hero-decoration-right" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <p class="eyebrow"><span></span> SCHOOL TRANSFER GUIDE</p>
+            <h1 id="hero-title">
+              학교명 하나로 끝내는<br />
+              <em
+                class="focus-container project-focus-title"
+                data-true-focus
+                data-sentence="첫 번째 편입 리서치"
+                data-manual-mode="false"
+                data-blur-amount="5"
+                data-border-color="red"
+                data-animation-duration="1"
+                data-pause-between-animations="0.5"
+                aria-label="첫 번째 편입 리서치"
+              >첫 번째 편입 리서치</em>
+            </h1>
+            <p class="hero-copy">
+              흩어진 학교 장점, 선수과목, 편입 가능 범위를 확인하고<br class="mobile-hide" />
+              궁금한 학교는 한 화면에서 비교하세요.
+            </p>
+
+            <form class="search-form" id="school-form" novalidate>
+              <div class="input-group" id="school-input-group">
+                <label class="sr-only" for="school-input">해외 대학 이름</label>
+                <span class="search-icon" aria-hidden="true"></span>
+                <input
+                  id="school-input"
+                  name="school"
+                  type="search"
+                  placeholder="학교명을 입력하세요"
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="suggestion-list"
+                  aria-describedby="input-help input-error search-status"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-invalid="false"
+                />
+                <button class="primary-button" id="analyze-button" type="submit">
+                  분석하기
+                  <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+                <ul class="suggestion-list" id="suggestion-list" role="listbox" hidden></ul>
+              </div>
+              <p class="form-error" id="input-error" role="alert"></p>
+              <p class="search-status" id="search-status" aria-live="polite"></p>
+            </form>
+
+            <div class="quick-search" id="input-help">
+              <span>지원 학교</span>
+              <div class="quick-buttons" id="quick-buttons"></div>
+            </div>
+
+            <div class="value-strip" aria-label="서비스 특징">
+              <div class="value-item">
+                <span class="value-number">01</span>
+                <p><strong>학교 장점</strong><small>지원 전 알아둘 특징</small></p>
+              </div>
+              <div class="value-divider"></div>
+              <div class="value-item">
+                <span class="value-number">02</span>
+                <p><strong>선수과목</strong><small>준비해야 할 과목</small></p>
+              </div>
+              <div class="value-divider"></div>
+              <div class="value-item">
+                <span class="value-number">03</span>
+                <p><strong>선배 경험</strong><small>실제 준비의 힌트</small></p>
+              </div>
+              <div class="value-divider"></div>
+              <div class="value-item">
+                <span class="value-number">04</span>
+                <p><strong>학교 비교</strong><small>최대 3곳 한눈에</small></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen loading-screen" id="loading-screen" aria-labelledby="loading-title" hidden>
+          <div class="loading-card">
+            <div class="loading-visual" aria-hidden="true">
+              <span class="orbit orbit-one"></span>
+              <span class="orbit orbit-two"></span>
+              <span class="loading-center">
+                <span></span><span></span><span></span>
+              </span>
+            </div>
+            <p class="eyebrow centered"><span></span> ANALYZING</p>
+            <h2 id="loading-title"><strong id="loading-school-name"></strong>을<br />정리하고 있어요</h2>
+            <div class="loading-context">
+              <span>분석 대상</span>
+              <p><strong id="loading-full-name"></strong><small id="loading-location"></small></p>
+            </div>
+            <p class="loading-message" id="loading-message" aria-live="polite">저장된 공식 자료를 불러오고 있습니다</p>
+            <div class="loading-steps" aria-label="분석 진행 단계">
+              <div class="loading-step is-active" data-loading-step="0"><span>1</span><p>편입 가능 범위</p></div>
+              <div class="loading-step" data-loading-step="1"><span>2</span><p>선수과목</p></div>
+              <div class="loading-step" data-loading-step="2"><span>3</span><p>핵심 정보 정리</p></div>
+            </div>
+            <div
+              class="progress-track"
+              id="loading-progress"
+              role="progressbar"
+              aria-label="학교 정보 분석 진행률"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="12"
+            ><span id="progress-bar"></span></div>
+            <p class="loading-hint">약 3초 후 준비된 결과를 보여드려요.</p>
+            <button class="cancel-analysis-button" id="cancel-analysis-button" type="button">학교 다시 선택</button>
+          </div>
+        </section>
+
+        <section class="screen result-screen" id="result-screen" aria-labelledby="result-school-name" hidden>
+          <div class="result-wrap">
+            <button class="back-button" id="back-button" type="button">
+              다른 학교 검색
+            </button>
+
+            <header class="result-hero">
+              <div>
+                <div class="complete-badge"><span aria-hidden="true"></span> 학교 분석을 완료했습니다</div>
+                <p class="result-location" id="result-location"></p>
+                <h1 id="result-school-name"></h1>
+                <p class="result-summary" id="result-summary"></p>
+                <div class="result-eligibility-summary">
+                  <span id="result-eligibility"></span>
+                  <p id="result-transfer-note"></p>
+                </div>
+                <div class="result-actions">
+                  <button class="compare-add-button" id="result-compare-button" type="button">
+                    비교함에 담기
+                  </button>
+                  <a class="official-link" id="official-source" href="#" target="_blank" rel="noopener noreferrer">
+                    공식 편입 요강
+                  </a>
+                </div>
+              </div>
+              <div class="result-monogram" id="result-monogram" aria-hidden="true"></div>
+            </header>
+
+            <div class="result-grid">
+              <section class="result-card advantage-section" aria-labelledby="advantages-title">
+                <div class="section-heading">
+                  <span class="section-number">01</span>
+                  <div>
+                    <p>WHY THIS SCHOOL</p>
+                    <h2 id="advantages-title">학교 장점</h2>
+                  </div>
+                </div>
+                <div class="advantage-list" id="advantage-list"></div>
+              </section>
+
+              <section class="result-card course-section" aria-labelledby="courses-title">
+                <div class="section-heading">
+                  <span class="section-number">02</span>
+                  <div>
+                    <p>PREREQUISITES</p>
+                    <h2 id="courses-title">상경계열 선수과목</h2>
+                  </div>
+                </div>
+                <p class="section-intro">편입 준비 단계에서 우선 확인할 과목이에요.</p>
+                <ol class="course-list" id="course-list"></ol>
+                <p class="verify-note"><span aria-hidden="true">i</span> 학과·지원 시점에 따라 달라질 수 있어 공식 모집요강 확인이 필요해요.</p>
+              </section>
+
+              <section class="result-card story-section" aria-labelledby="story-title">
+                <div class="section-heading">
+                  <span class="section-number">03</span>
+                  <div>
+                    <p>STUDENT STORY</p>
+                    <h2 id="story-title">선배 경험</h2>
+                  </div>
+                </div>
+                <blockquote>
+
+                  <p id="story-text"></p>
+                </blockquote>
+                <div class="story-profile">
+                  <span class="profile-avatar" id="story-avatar" aria-hidden="true"></span>
+                  <p><strong id="story-label"></strong><small>편입 준비 경험을 재구성한 예시 요약</small></p>
+                </div>
+              </section>
+            </div>
+
+            <section class="course-match-panel" aria-labelledby="course-match-title">
+              <div class="course-match-heading">
+                <div class="section-heading">
+                  <span class="section-number">04</span>
+                  <div>
+                    <p>MY COURSE CHECK</p>
+                    <h2 id="course-match-title">내 수강과목 대조</h2>
+                  </div>
+                </div>
+                <p>이수한 과목을 입력하면 현재 학교의 선수과목과 1차로 대조해 드려요.</p>
+              </div>
+
+              <section class="syllabus-upload-panel" aria-labelledby="syllabus-upload-title">
+                <div class="syllabus-upload-heading">
+                  <div>
+                    <p>PDF SYLLABUS CHECK</p>
+                    <h3 id="syllabus-upload-title">PDF 강의계획서로 확인</h3>
+                  </div>
+                  <span>브라우저 안에서만 분석</span>
+                </div>
+
+                <label class="syllabus-dropzone" id="syllabus-dropzone" for="syllabus-file">
+                  <input
+                    id="syllabus-file"
+                    class="visually-hidden"
+                    name="syllabusFile"
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    aria-describedby="syllabus-upload-help syllabus-status syllabus-privacy-note"
+                  />
+                  <span class="syllabus-file-icon" aria-hidden="true">PDF</span>
+                  <strong>syllabus PDF를 선택하거나 여기에 놓아주세요</strong>
+                  <small id="syllabus-upload-help">텍스트 선택이 가능한 PDF · 최대 20MB · 50페이지</small>
+                </label>
+                <p
+                  class="syllabus-status"
+                  id="syllabus-status"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                ></p>
+
+                <div
+                  class="syllabus-review"
+                  id="syllabus-review"
+                  role="group"
+                  aria-labelledby="syllabus-review-title"
+                  aria-describedby="syllabus-review-help"
+                  tabindex="-1"
+                  hidden
+                >
+                  <h4 class="visually-hidden" id="syllabus-review-title">PDF 추출 내용 검토</h4>
+                  <p class="visually-hidden" id="syllabus-review-help">
+                    자동 추출 내용을 확인하고 수정하세요. 자동 추출에 실패했다면 강의계획서의 학습목표와 주차별 내용을 직접 붙여넣을 수 있습니다.
+                  </p>
+                  <div class="syllabus-file-summary">
+                    <p><strong id="syllabus-file-name"></strong><small id="syllabus-page-count"></small></p>
+                    <button id="syllabus-remove-button" type="button" aria-controls="syllabus-review syllabus-results">
+                      파일 제거
+                    </button>
+                  </div>
+
+                  <div class="syllabus-review-grid">
+                    <label class="course-field" for="syllabus-course-name">
+                      <span>추출한 과목명</span>
+                      <input id="syllabus-course-name" name="syllabusCourseName" type="text" maxlength="100" autocomplete="off" />
+                    </label>
+                    <label class="course-field" for="syllabus-credits">
+                      <span>추출한 학점</span>
+                      <input id="syllabus-credits" name="syllabusCredits" type="number" min="0" max="30" step="0.5" inputmode="decimal" />
+                    </label>
+                    <label class="course-field course-field-full" for="syllabus-text">
+                      <span>syllabus 내용 <strong>필수 · 수정/붙여넣기 가능</strong></span>
+                      <textarea
+                        id="syllabus-text"
+                        name="syllabusText"
+                        minlength="80"
+                        maxlength="40000"
+                        rows="9"
+                        required
+                        aria-describedby="syllabus-text-help syllabus-status"
+                        placeholder="자동 추출된 내용이 없으면 학습목표와 주차별 주제를 80자 이상 붙여넣어 주세요."
+                      ></textarea>
+                      <small class="syllabus-privacy-note" id="syllabus-text-help">
+                        이미지로 스캔된 PDF는 자동 판독할 수 없으므로 주요 학습내용을 직접 붙여넣어 주세요.
+                      </small>
+                    </label>
+                  </div>
+
+                  <button
+                    class="syllabus-analyze-button"
+                    id="syllabus-analyze-button"
+                    type="button"
+                    aria-controls="syllabus-results"
+                  >
+                    현재 학교 선수과목과 PDF 대조하기
+                  </button>
+                </div>
+
+                <div
+                  class="syllabus-results course-match-results"
+                  id="syllabus-results"
+                  role="region"
+                  aria-label="PDF syllabus 선수과목 대조 결과"
+                  aria-live="polite"
+                  aria-atomic="false"
+                  hidden
+                ></div>
+                <p class="syllabus-privacy-note" id="syllabus-privacy-note">
+                  파일과 추출 내용은 서버로 전송하거나 저장하지 않습니다. 자동 추출 실패 안내가 표시되면 검토 영역에 주요 학습내용을 직접 붙여넣을 수 있어요.
+                </p>
+              </section>
+
+              <div class="course-entry-divider" aria-hidden="true"><span>또는 직접 입력</span></div>
+
+              <form class="course-entry-form" id="course-entry-form" novalidate>
+                <div class="course-form-grid">
+                  <label class="course-field course-field-wide" for="course-name">
+                    <span>과목명 <strong>필수</strong></span>
+                    <input id="course-name" name="courseName" type="text" maxlength="80" placeholder="예: 경영통계분석 1" autocomplete="off" required />
+                  </label>
+                  <label class="course-field" for="course-institution">
+                    <span>이수 학교·기관</span>
+                    <input id="course-institution" name="institution" type="text" maxlength="80" placeholder="예: 한양대학교" autocomplete="organization" />
+                  </label>
+                  <label class="course-field" for="course-credits">
+                    <span>학점</span>
+                    <input id="course-credits" name="credits" type="number" min="0" max="30" step="0.5" inputmode="decimal" placeholder="예: 3" />
+                  </label>
+                  <label class="course-field" for="course-grade">
+                    <span>성적</span>
+                    <input id="course-grade" name="grade" type="text" maxlength="20" placeholder="예: A0" autocomplete="off" />
+                  </label>
+                  <label class="course-field course-field-full" for="course-details">
+                    <span>강의계획서의 주요 학습내용</span>
+                    <textarea id="course-details" name="details" maxlength="500" rows="4" placeholder="예: 확률분포, 가설검정, 회귀분석을 학습했습니다."></textarea>
+                  </label>
+                </div>
+                <div class="course-form-actions">
+                  <p class="course-form-error" id="course-form-error" aria-live="polite"></p>
+                  <button class="course-add-button" type="submit">수강과목 추가</button>
+                </div>
+              </form>
+
+              <div class="entered-courses">
+                <div class="entered-courses-head">
+                  <p><strong>입력한 수강과목</strong><small id="entered-course-count">0개</small></p>
+                  <button id="clear-courses-button" type="button" hidden>전체 삭제</button>
+                </div>
+                <div class="entered-course-list" id="entered-course-list">
+                  <p class="course-empty-state">아직 입력한 과목이 없습니다.</p>
+                </div>
+                <button class="course-match-button" id="course-match-button" type="button" disabled>
+                  현재 학교 선수과목과 대조하기
+                </button>
+              </div>
+
+              <div class="course-match-results" id="course-match-results" aria-live="polite" hidden></div>
+              <p class="course-match-disclaimer">
+                이 결과는 과목명과 입력한 학습내용을 기준으로 한 준비용 예상치입니다. 최종 학점·선수과목 인정은 대학의 공식 심사를 통해 확정됩니다.
+              </p>
+            </section>
+
+            <footer class="result-footer">
+              <p>다음 학교도 궁금한가요?</p>
+              <button class="secondary-button" id="search-again-button" type="button">새 학교 분석하기</button>
+            </footer>
+          </div>
+        </section>
+
+        <section class="screen compare-screen" id="compare-screen" aria-labelledby="compare-title" hidden>
+          <div class="compare-wrap">
+            <button class="back-button" id="compare-back-button" type="button">
+              이전 화면
+            </button>
+
+            <header class="compare-header">
+              <div>
+                <p class="eyebrow compare-eyebrow"><span></span> SCHOOL COMPARISON</p>
+                <h1 id="compare-title">궁금한 학교를<br /><em>한눈에 비교해 보세요</em></h1>
+              </div>
+              <p>편입 가능 범위와 우선 확인 과목을 중심으로 정리했어요.<br />최종 지원 전에는 각 학교의 공식 요강을 다시 확인해 주세요.</p>
+            </header>
+
+            <div class="comparison-grid" id="comparison-grid"></div>
+
+            <div class="compare-footer-actions">
+              <button class="secondary-button" id="compare-search-button" type="button">
+                다른 학교 더 찾아보기
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="compare-tray" id="compare-tray" aria-label="학교 비교함" hidden>
+        <div class="compare-tray-inner">
+          <div class="tray-label">
+
+            <p><strong>학교 비교함</strong><small id="compare-count">0/3개 선택</small></p>
+          </div>
+          <div class="tray-schools" id="tray-schools"></div>
+          <button class="tray-button" id="open-compare-button" type="button" disabled>
+            비교하기
+          </button>
+        </div>
+      </aside>
+
+      <footer class="site-footer">
+        <p>BRIDGEON · 상경계열 편입 리서치의 시작</p>
+        <p>2026년 8월 공식 페이지 확인 · 실제 지원 전 최신 대학 자료를 확인하세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

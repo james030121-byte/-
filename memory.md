@@ -70,3 +70,11 @@
 - 검증: JavaScript 구문, 실제 1페이지 텍스트 PDF의 로컬 추출·과목명·학점·진행률·통계학 근거, HTML ID·라벨·ARIA 연결, 40개 학교 데이터 회귀, CSS 반응형·고대비 구조를 확인했다. 짱구·철수·훈이 구현 후 맹구의 오류 경로·접근성 QA와 수정 재검증을 통과했다. 실제 브라우저의 로컬 Worker·실물 PDF·모바일 시각 배치는 `[확인 필요]`이다.
 - 문서: PRD와 디자인 가이드에 PDF 처리 흐름, 제한, 직접 붙여넣기, 개인정보, 공식 심사 고지, 완료 기준을 반영했다.
 - 영향 파일: `index.html`, `assets/css/styles.css`, `assets/js/app.js`, `assets/js/syllabus-pdf.js`, `assets/vendor/pdfjs/pdf.min.js`, `assets/vendor/pdfjs/pdf.worker.min.js`, `assets/vendor/pdfjs/LICENSE`, `docs/prd.md`, `docs/design.md`, `agent.md`, `memory.md`
+
+## 2026-08-11 14:30 KST
+
+- 유형: Sites 배포 구조 및 보안 응답 설정 추가
+- 내용: 기존 순수 HTML·CSS·JavaScript 화면을 변경하지 않고 Sites 정적 자산과 Cloudflare Worker 호환 진입점을 구성했다. 배포 응답에 콘텐츠 보안 정책, 프레임 차단, MIME 스니핑 방지, 권한 정책과 캐시 기준을 적용했다.
+- 개인정보: PDF와 입력 데이터는 기존과 동일하게 브라우저에서만 처리하며, 배포 Worker에는 API 키·환경 변수·사용자 데이터 저장·외부 전송 기능을 추가하지 않았다.
+- 검증: Sites 프로젝트 연결 정보, 정적 자산 경로, Worker 구문·GET/HEAD 응답·보안 헤더·메서드 제한, 기존 JavaScript 구문과 40개 학교 데이터를 확인한다.
+- 영향 파일: `.openai/hosting.json`, `dist/server/index.js`, `dist/server/package.json`, `dist/client/`, `memory.md`
