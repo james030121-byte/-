@@ -1,0 +1,11 @@
+# Project-local tools and credentials
+.tools/
+.env
+.env.*
+!.env.example
+
+# Local operating-system and log files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
